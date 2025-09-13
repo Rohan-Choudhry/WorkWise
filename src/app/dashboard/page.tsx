@@ -248,10 +248,11 @@ export default function DashboardPage() {
                 </div>
                 <div className="md:col-span-3 flex justify-end">
                   <Button
-                    variant="destructive"
+                    variant="ghost"
                     size="icon"
                     onClick={() => handleRemoveTask(task.id)}
                     disabled={tasks.length <= 1}
+                    className="text-destructive hover:text-destructive"
                   >
                     <Trash2 className="h-4 w-4" />
                     <span className="sr-only">Remove Task</span>
