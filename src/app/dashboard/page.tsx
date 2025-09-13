@@ -208,8 +208,8 @@ export default function DashboardPage() {
         <CardContent className="space-y-6">
           {tasks.map((task, index) => (
             <div key={task.id}>
-              <div className="grid gap-4 md:grid-cols-3">
-                <div className="space-y-2 md:col-span-3">
+              <div className="grid gap-4 md:grid-cols-5">
+                <div className="space-y-2 md:col-span-5">
                   <Label htmlFor={`task-name-${task.id}`}>Task Name</Label>
                   <Input
                     id={`task-name-${task.id}`}
@@ -218,35 +218,35 @@ export default function DashboardPage() {
                     onChange={(e) => handleTaskChange(task.id, 'name', e.target.value)}
                   />
                 </div>
-                <div className="space-y-2">
+
+                <div className="space-y-2 md:col-span-2">
                   <Label htmlFor={`task-start-time-${task.id}`}>Start Time</Label>
                   <Input id={`task-start-time-${task.id}`} type="time" value={task.startTime} onChange={e => handleTaskChange(task.id, 'startTime', e.target.value)} />
                 </div>
-                <div className="space-y-2">
+                <div className="space-y-2 md:col-span-2">
                   <Label htmlFor={`task-end-time-${task.id}`}>End Time</Label>
                   <Input id={`task-end-time-${task.id}`} type="time" value={task.endTime} onChange={e => handleTaskChange(task.id, 'endTime', e.target.value)} />
                 </div>
-                <div className="space-y-2">
+                
+                <div className="space-y-2 md:col-span-1">
                   <Label htmlFor={`task-hours-${task.id}`}>Task Hours</Label>
                    <div className="flex items-center gap-2">
                     <Input id={`task-hours-${task.id}`} type="number" placeholder="e.g. 2.5" value={task.hours} onChange={e => handleTaskChange(task.id, 'hours', e.target.value)} />
                     <Button variant="ghost" size="icon" onClick={() => handleCalculateTaskHours(task.id)} aria-label="Calculate task hours">
                       <Clock className="h-4 w-4" />
                     </Button>
-                     <span className="text-sm text-muted-foreground whitespace-nowrap">
-                      = {formatHours(parseFloat(task.hours))}
-                    </span>
                   </div>
                 </div>
-                <div className="space-y-2 md:col-span-3">
+
+                <div className="space-y-2 md:col-span-5">
                   <Label htmlFor={`task-output-link-${task.id}`}>Output Link</Label>
                   <Input id={`task-output-link-${task.id}`} placeholder="https://file-or-video-link.com" value={task.outputLink} onChange={e => handleTaskChange(task.id, 'outputLink', e.target.value)} />
                 </div>
-                <div className="space-y-2 md:col-span-3">
+                <div className="space-y-2 md:col-span-5">
                   <Label htmlFor={`task-notes-${task.id}`}>Notes / Description</Label>
                   <Textarea id={`task-notes-${task.id}`} placeholder="Add any relevant notes..." value={task.notes} onChange={e => handleTaskChange(task.id, 'notes', e.target.value)} />
                 </div>
-                <div className="md:col-span-3 flex justify-end">
+                <div className="md:col-span-5 flex justify-end">
                   <Button
                     variant="ghost"
                     size="icon"
@@ -266,7 +266,7 @@ export default function DashboardPage() {
               <Plus className="mr-2" />
               Add Another Task
             </Button>
-             <Button onClick={handleSaveLog} size="lg">
+             <Button onClick={handleSaveLog} size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90">
               Save Daily Log
             </Button>
           </div>
