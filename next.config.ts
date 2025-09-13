@@ -30,9 +30,11 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  // This allows all cross-origin requests in development.
-  // We can make this more specific if needed.
-  allowedDevOrigins: ["**"],
+  experimental: {
+    // This allows all cross-origin requests in development.
+    // We can make this more specific if needed.
+    allowedDevOrigins: ["**"],
+  }
 };
 
 export default nextConfig;
