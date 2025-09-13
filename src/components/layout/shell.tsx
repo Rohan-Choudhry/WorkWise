@@ -37,6 +37,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Button } from "../ui/button"
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar"
+import { ThemeToggle } from "./theme-toggle"
 
 const userAvatar = PlaceHolderImages.find(p => p.id === 'user-avatar');
 
@@ -146,6 +147,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
           <div className="flex-1">
             {/* Header content can go here if needed */}
           </div>
+          <ThemeToggle />
         </header>
         {children}
       </SidebarInset>
