@@ -38,9 +38,7 @@ const months = [
   { value: "12", label: "December" },
 ];
 
-const WORKING_DAYS_IN_MONTH = 22;
 const HOURS_IN_DAY = 8;
-const OVERTIME_MULTIPLIER = 1.5;
 
 export default function SalaryPage() {
   const [selectedYear, setSelectedYear] = useState(years[0]);
@@ -48,6 +46,7 @@ export default function SalaryPage() {
     (new Date().getMonth() + 1).toString()
   );
   const [monthlySalary, setMonthlySalary] = useState("150000");
+  const [overtimeMultiplier, setOvertimeMultiplier] = useState("1.5");
 
   const filteredData = useMemo(() => {
     return mockData.filter((log) => {
@@ -61,7 +60,11 @@ export default function SalaryPage() {
 
   const salaryData = useMemo(() => {
     const salary = parseFloat(monthlySalary);
-    if (isNaN(salary) || salary <= 0) {
+    const multiplier = parseFloat(overtimeMultiplier);
+    
+    const presentDays = filteredData.filter(log => log.attendance === 'present' || log.attendance === 'late').length;
+
+    if (isNaN(salary) || salary <= 0 || presentDays === 0 || isNaN(multiplier)) {
       return {
         hourlyRate: 0,
         totalWorkingHours: 0,
@@ -69,10 +72,11 @@ export default function SalaryPage() {
         regularPay: 0,
         overtimePay: 0,
         totalPay: 0,
+        presentDays: presentDays,
       };
     }
 
-    const hourlyRate = salary / (WORKING_DAYS_IN_MONTH * HOURS_IN_DAY);
+    const hourlyRate = salary / (presentDays * HOURS_IN_DAY);
     const totalWorkingHours = filteredData.reduce(
       (sum, log) => sum + log.workingHours,
       0
@@ -84,7 +88,7 @@ export default function SalaryPage() {
     const regularHours = totalWorkingHours - totalOvertimeHours;
 
     const regularPay = regularHours * hourlyRate;
-    const overtimePay = totalOvertimeHours * hourlyRate * OVERTIME_MULTIPLIER;
+    const overtimePay = totalOvertimeHours * hourlyRate * multiplier;
     const totalPay = regularPay + overtimePay;
 
     return {
@@ -94,8 +98,9 @@ export default function SalaryPage() {
       regularPay: regularPay.toFixed(2),
       overtimePay: overtimePay.toFixed(2),
       totalPay: totalPay.toFixed(2),
+      presentDays: presentDays,
     };
-  }, [filteredData, monthlySalary]);
+  }, [filteredData, monthlySalary, overtimeMultiplier]);
 
   return (
     <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
@@ -137,7 +142,7 @@ export default function SalaryPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             <div className="space-y-2">
               <Label htmlFor="monthly-salary">Monthly Salary (PKR)</Label>
               <Input
@@ -149,12 +154,22 @@ export default function SalaryPage() {
               />
             </div>
             <div className="space-y-2">
+              <Label htmlFor="overtime-multiplier">Overtime Multiplier</Label>
+              <Input
+                id="overtime-multiplier"
+                type="number"
+                placeholder="e.g. 1.5"
+                value={overtimeMultiplier}
+                onChange={(e) => setOvertimeMultiplier(e.target.value)}
+              />
+            </div>
+            <div className="space-y-2">
               <Label>Hourly Rate</Label>
               <div className="text-2xl font-bold">
                 PKR {salaryData.hourlyRate.toFixed(2)}
               </div>
               <p className="text-xs text-muted-foreground">
-                Calculated based on a 22-day working month.
+                Calculated based on {salaryData.presentDays} working days this month.
               </p>
             </div>
           </div>
@@ -204,7 +219,7 @@ export default function SalaryPage() {
             <Card>
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-sm font-medium">
-                  Overtime Pay (1.5x)
+                  Overtime Pay ({overtimeMultiplier}x)
                 </CardTitle>
                 <DollarSign className="h-4 w-4 text-muted-foreground text-destructive" />
               </CardHeader>
