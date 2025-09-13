@@ -266,7 +266,7 @@ export default function DashboardPage() {
               <Plus className="mr-2" />
               Add Another Task
             </Button>
-             <Button onClick={handleSaveLog} className="bg-accent hover:bg-accent/90">
+             <Button onClick={handleSaveLog}>
               Save Daily Log
             </Button>
           </div>
