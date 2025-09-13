@@ -84,8 +84,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
     <SidebarProvider>
       <Sidebar>
         <SidebarHeader>
-          <div className="flex items-center gap-2">
-            <Building className="w-6 h-6 text-primary" />
+          <div className="flex items-center gap-2 text-foreground">
+            <Building className="w-6 h-6" />
             <h1 className="text-lg font-bold">WorkWise</h1>
           </div>
         </SidebarHeader>
