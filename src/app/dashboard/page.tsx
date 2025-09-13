@@ -251,8 +251,7 @@ export default function DashboardPage() {
                     variant="ghost"
                     size="icon"
                     onClick={() => handleRemoveTask(task.id)}
-                    disabled={tasks.length <= 1}
-                    className="text-destructive hover:bg-destructive/10"
+                    className="text-destructive hover:text-destructive/80"
                   >
                     <Trash2 className="h-4 w-4" />
                     <span className="sr-only">Remove Task</span>
