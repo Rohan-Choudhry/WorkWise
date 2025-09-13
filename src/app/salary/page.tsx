@@ -38,8 +38,8 @@ const months = [
   { value: "12", label: "December" },
 ];
 
-const WEEKS_IN_YEAR = 52;
-const HOURS_IN_WEEK = 40;
+const WORKING_DAYS_IN_MONTH = 22;
+const HOURS_IN_DAY = 8;
 const OVERTIME_MULTIPLIER = 1.5;
 
 export default function SalaryPage() {
@@ -47,7 +47,7 @@ export default function SalaryPage() {
   const [selectedMonth, setSelectedMonth] = useState(
     (new Date().getMonth() + 1).toString()
   );
-  const [annualSalary, setAnnualSalary] = useState("60000");
+  const [monthlySalary, setMonthlySalary] = useState("150000");
 
   const filteredData = useMemo(() => {
     return mockData.filter((log) => {
@@ -60,7 +60,7 @@ export default function SalaryPage() {
   }, [selectedYear, selectedMonth]);
 
   const salaryData = useMemo(() => {
-    const salary = parseFloat(annualSalary);
+    const salary = parseFloat(monthlySalary);
     if (isNaN(salary) || salary <= 0) {
       return {
         hourlyRate: 0,
@@ -72,7 +72,7 @@ export default function SalaryPage() {
       };
     }
 
-    const hourlyRate = salary / (WEEKS_IN_YEAR * HOURS_IN_WEEK);
+    const hourlyRate = salary / (WORKING_DAYS_IN_MONTH * HOURS_IN_DAY);
     const totalWorkingHours = filteredData.reduce(
       (sum, log) => sum + log.workingHours,
       0
@@ -95,7 +95,7 @@ export default function SalaryPage() {
       overtimePay: overtimePay.toFixed(2),
       totalPay: totalPay.toFixed(2),
     };
-  }, [filteredData, annualSalary]);
+  }, [filteredData, monthlySalary]);
 
   return (
     <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
@@ -133,28 +133,28 @@ export default function SalaryPage() {
         <CardHeader>
           <CardTitle>Salary Configuration</CardTitle>
           <CardDescription>
-            Enter your annual salary to calculate your monthly earnings.
+            Enter your monthly salary to calculate your earnings.
           </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="grid gap-4 md:grid-cols-2">
             <div className="space-y-2">
-              <Label htmlFor="annual-salary">Annual Salary ($)</Label>
+              <Label htmlFor="monthly-salary">Monthly Salary (PKR)</Label>
               <Input
-                id="annual-salary"
+                id="monthly-salary"
                 type="number"
-                placeholder="e.g. 60000"
-                value={annualSalary}
-                onChange={(e) => setAnnualSalary(e.target.value)}
+                placeholder="e.g. 150000"
+                value={monthlySalary}
+                onChange={(e) => setMonthlySalary(e.target.value)}
               />
             </div>
             <div className="space-y-2">
               <Label>Hourly Rate</Label>
               <div className="text-2xl font-bold">
-                ${salaryData.hourlyRate.toFixed(2)}
+                PKR {salaryData.hourlyRate.toFixed(2)}
               </div>
               <p className="text-xs text-muted-foreground">
-                Calculated based on a 40-hour work week.
+                Calculated based on a 22-day working month.
               </p>
             </div>
           </div>
@@ -181,7 +181,7 @@ export default function SalaryPage() {
                 <DollarSign className="h-4 w-4 text-muted-foreground" />
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold">${salaryData.totalPay}</div>
+                <div className="text-2xl font-bold">PKR {salaryData.totalPay}</div>
                 <p className="text-xs text-muted-foreground">
                   Regular pay + Overtime pay
                 </p>
@@ -195,7 +195,7 @@ export default function SalaryPage() {
                 <DollarSign className="h-4 w-4 text-muted-foreground" />
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold">${salaryData.regularPay}</div>
+                <div className="text-2xl font-bold">PKR {salaryData.regularPay}</div>
                 <p className="text-xs text-muted-foreground">
                   Based on standard working hours.
                 </p>
@@ -209,7 +209,7 @@ export default function SalaryPage() {
                 <DollarSign className="h-4 w-4 text-muted-foreground text-destructive" />
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold">${salaryData.overtimePay}</div>
+                <div className="text-2xl font-bold">PKR {salaryData.overtimePay}</div>
                  <p className="text-xs text-muted-foreground">
                   For {salaryData.totalOvertimeHours} hours of overtime
                 </p>
