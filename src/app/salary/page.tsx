@@ -46,7 +46,7 @@ export default function SalaryPage() {
     (new Date().getMonth() + 1).toString()
   );
   const [monthlySalary, setMonthlySalary] = useState("150000");
-  const [overtimeMultiplier, setOvertimeMultiplier] = useState("1.5");
+  const [overtimeMultiplier, setOvertimeMultiplier] = useState("1");
 
   const filteredData = useMemo(() => {
     return mockData.filter((log) => {
@@ -158,6 +158,7 @@ export default function SalaryPage() {
               <Input
                 id="overtime-multiplier"
                 type="number"
+                step="0.5"
                 placeholder="e.g. 1.5"
                 value={overtimeMultiplier}
                 onChange={(e) => setOvertimeMultiplier(e.target.value)}
