@@ -23,6 +23,7 @@ import {
   Settings,
   History,
   Home,
+  DollarSign,
 } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -85,7 +86,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
     <SidebarProvider>
       <Sidebar>
         <SidebarHeader>
-          <Link href="/" className="flex items-center gap-2 text-sidebar-foreground">
+          <Link href="/" className="flex items-center gap-2 text-sidebar-primary">
             <Building className="w-6 h-6" />
             <h1 className="text-lg font-bold">WorkWise</h1>
           </Link>
@@ -142,7 +143,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
                   isActive={pathname === "/salary"}
                   tooltip="Salary"
                 >
-                  <span className="font-bold">PKR</span>
+                  <DollarSign />
                   <span>Salary</span>
                 </SidebarMenuButton>
               </Link>
