@@ -1,3 +1,4 @@
+
 "use client"
 
 import {
@@ -20,6 +21,7 @@ import {
   ChevronDown,
   LogOut,
   Settings,
+  History,
 } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -96,6 +98,17 @@ export function Shell({ children }: { children: React.ReactNode }) {
                 >
                   <LayoutDashboard />
                   <span>Dashboard</span>
+                </SidebarMenuButton>
+              </Link>
+            </SidebarMenuItem>
+             <SidebarMenuItem>
+              <Link href="/history" passHref>
+                <SidebarMenuButton
+                  isActive={pathname === "/history"}
+                  tooltip="History"
+                >
+                  <History />
+                  <span>History</span>
                 </SidebarMenuButton>
               </Link>
             </SidebarMenuItem>
