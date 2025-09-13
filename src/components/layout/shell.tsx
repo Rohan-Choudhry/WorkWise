@@ -22,6 +22,7 @@ import {
   LogOut,
   Settings,
   History,
+  Home,
 } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -84,17 +85,28 @@ export function Shell({ children }: { children: React.ReactNode }) {
     <SidebarProvider>
       <Sidebar>
         <SidebarHeader>
-          <div className="flex items-center gap-2 text-sidebar-foreground">
+          <Link href="/" className="flex items-center gap-2 text-sidebar-foreground">
             <Building className="w-6 h-6" />
             <h1 className="text-lg font-bold">WorkWise</h1>
-          </div>
+          </Link>
         </SidebarHeader>
         <SidebarContent>
           <SidebarMenu>
-            <SidebarMenuItem>
+             <SidebarMenuItem>
               <Link href="/" passHref>
                 <SidebarMenuButton
                   isActive={pathname === "/"}
+                  tooltip="Home"
+                >
+                  <Home />
+                  <span>Home</span>
+                </SidebarMenuButton>
+              </Link>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <Link href="/dashboard" passHref>
+                <SidebarMenuButton
+                  isActive={pathname === "/dashboard"}
                   tooltip="Dashboard"
                 >
                   <LayoutDashboard />
