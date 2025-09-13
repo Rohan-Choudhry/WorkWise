@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState, useEffect } from "react";
 import Link from "next/link";
 import {
   Card,
@@ -24,21 +24,26 @@ import {
   Briefcase,
 } from "lucide-react";
 import { WeeklyHoursChart } from "@/components/reports/weekly-hours-chart";
+import { Skeleton } from "@/components/ui/skeleton";
+
 
 export default function HomePage() {
-  const today = new Date().toISOString().split("T")[0];
-  const todayLog = useMemo(
-    () => mockData.find((log) => log.date === today),
-    [today]
-  );
+  const [todayLog, setTodayLog] = useState<DailyLog | undefined>(undefined);
+  const [recentLogs, setRecentLogs] = useState<DailyLog[]>([]);
+  const [loading, setLoading] = useState(true);
 
-  const recentLogs = useMemo(() => {
+  useEffect(() => {
+    const today = new Date().toISOString().split("T")[0];
+    const logForToday = mockData.find((log) => log.date === today);
+    setTodayLog(logForToday);
+
     const sortedLogs = [...mockData].sort(
       (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
     );
-    return sortedLogs.slice(0, 7);
+    setRecentLogs(sortedLogs.slice(0, 7));
+    setLoading(false);
   }, []);
-  
+
   const lastWeekStats = useMemo(() => {
     const totalWorkingHours = recentLogs.reduce(
       (sum, log) => sum + log.workingHours,
@@ -72,12 +77,16 @@ export default function HomePage() {
             <Clock className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">
-              {formatHours(todayLog?.workingHours || 0)}
-            </div>
-            <p className="text-xs text-muted-foreground">
-              {todayLog ? `Clocked in at ${formatTime12(todayLog.clockIn)}` : "No log for today"}
-            </p>
+            {loading ? <Skeleton className="h-8 w-24" /> : (
+              <>
+                <div className="text-2xl font-bold">
+                  {formatHours(todayLog?.workingHours || 0)}
+                </div>
+                <p className="text-xs text-muted-foreground">
+                  {todayLog ? `Clocked in at ${formatTime12(todayLog.clockIn)}` : "No log for today"}
+                </p>
+              </>
+            )}
           </CardContent>
         </Card>
         <Card>
@@ -88,8 +97,12 @@ export default function HomePage() {
             <Briefcase className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{todayLog?.tasks.length || 0}</div>
-            <p className="text-xs text-muted-foreground">tasks logged today</p>
+             {loading ? <Skeleton className="h-8 w-12" /> : (
+              <>
+                <div className="text-2xl font-bold">{todayLog?.tasks.length || 0}</div>
+                <p className="text-xs text-muted-foreground">tasks logged today</p>
+              </>
+            )}
           </CardContent>
         </Card>
         <Card>
@@ -98,8 +111,12 @@ export default function HomePage() {
             <Clock className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{formatHours(lastWeekStats.totalWorkingHours)}</div>
-            <p className="text-xs text-muted-foreground">total in the last 7 days</p>
+            {loading ? <Skeleton className="h-8 w-24" /> : (
+              <>
+                <div className="text-2xl font-bold">{formatHours(lastWeekStats.totalWorkingHours)}</div>
+                <p className="text-xs text-muted-foreground">total in the last 7 days</p>
+              </>
+            )}
           </CardContent>
         </Card>
         <Card>
@@ -108,8 +125,12 @@ export default function HomePage() {
             <Briefcase className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{lastWeekStats.totalTasks}</div>
-            <p className="text-xs text-muted-foreground">completed in the last 7 days</p>
+             {loading ? <Skeleton className="h-8 w-12" /> : (
+                <>
+                    <div className="text-2xl font-bold">{lastWeekStats.totalTasks}</div>
+                    <p className="text-xs text-muted-foreground">completed in the last 7 days</p>
+                </>
+             )}
           </CardContent>
         </Card>
       </div>
@@ -121,7 +142,7 @@ export default function HomePage() {
                 <CardDescription>An overview of your working hours.</CardDescription>
             </CardHeader>
             <CardContent>
-                <WeeklyHoursChart data={recentLogs} />
+              {loading ? <Skeleton className="h-[250px] w-full" /> : <WeeklyHoursChart data={recentLogs} />}
             </CardContent>
          </Card>
       </div>
@@ -165,7 +186,14 @@ export default function HomePage() {
               <CardDescription>Your last few logged days.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-                {recentLogs.slice(0, 5).map(log => (
+              {loading ? (
+                <>
+                  <Skeleton className="h-12 w-full" />
+                  <Skeleton className="h-12 w-full" />
+                  <Skeleton className="h-12 w-full" />
+                </>
+              ) : (
+                recentLogs.slice(0, 5).map(log => (
                     <div key={log.date} className="flex items-center justify-between">
                         <div>
                             <p className="font-medium">{new Date(log.date).toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' })}</p>
@@ -177,7 +205,8 @@ export default function HomePage() {
                             </Button>
                         </Link>
                     </div>
-                ))}
+                ))
+              )}
             </CardContent>
           </Card>
       </div>
