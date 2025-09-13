@@ -29,6 +29,7 @@ import { Calendar } from "@/components/ui/calendar";
 import { format } from "date-fns";
 import { cn, formatHours } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
+import { TimePicker } from "@/components/ui/time-picker";
 
 const initialTaskState: Task = {
   id: 0,
@@ -64,7 +65,11 @@ export default function DashboardPage() {
   };
 
   const handleAddTask = () => {
-    setTasks([...tasks, { ...initialTaskState, id: Date.now() }]);
+    if (tasks.length > 0) {
+      setTasks([...tasks, { ...initialTaskState, id: Date.now() }]);
+    } else {
+      setTasks([{ ...initialTaskState, id: Date.now() }]);
+    }
   };
 
   const handleRemoveTask = (id: number) => {
@@ -159,21 +164,11 @@ export default function DashboardPage() {
             </div>
             <div className="space-y-2">
               <Label htmlFor="clock-in">Clock-in</Label>
-              <Input
-                id="clock-in"
-                type="time"
-                value={clockIn}
-                onChange={(e) => setClockIn(e.target.value)}
-              />
+              <TimePicker value={clockIn} onChange={setClockIn} />
             </div>
             <div className="space-y-2">
               <Label htmlFor="clock-out">Clock-out</Label>
-              <Input
-                id="clock-out"
-                type="time"
-                value={clockOut}
-                onChange={(e) => setClockOut(e.target.value)}
-              />
+              <TimePicker value={clockOut} onChange={setClockOut} />
             </div>
             <div className="space-y-2 md:col-span-3">
               <Label htmlFor="working-hours">Daily Working Hours</Label>
@@ -221,11 +216,11 @@ export default function DashboardPage() {
 
                 <div className="space-y-2 md:col-span-2">
                   <Label htmlFor={`task-start-time-${task.id}`}>Start Time</Label>
-                  <Input id={`task-start-time-${task.id}`} type="time" value={task.startTime} onChange={e => handleTaskChange(task.id, 'startTime', e.target.value)} />
+                  <TimePicker value={task.startTime} onChange={v => handleTaskChange(task.id, 'startTime', v)} />
                 </div>
                 <div className="space-y-2 md:col-span-2">
                   <Label htmlFor={`task-end-time-${task.id}`}>End Time</Label>
-                  <Input id={`task-end-time-${task.id}`} type="time" value={task.endTime} onChange={e => handleTaskChange(task.id, 'endTime', e.target.value)} />
+                  <TimePicker value={task.endTime} onChange={v => handleTaskChange(task.id, 'endTime', v)} />
                 </div>
                 
                 <div className="space-y-2 md:col-span-1">
@@ -251,7 +246,7 @@ export default function DashboardPage() {
                     variant="ghost"
                     size="icon"
                     onClick={() => handleRemoveTask(task.id)}
-                    className="text-destructive hover:text-destructive/80"
+                    className="text-destructive-foreground/80 hover:text-destructive-foreground"
                   >
                     <Trash2 className="h-4 w-4" />
                     <span className="sr-only">Remove Task</span>
@@ -275,3 +270,5 @@ export default function DashboardPage() {
     </div>
   );
 }
+
+    
