@@ -1,0 +1,237 @@
+"use client";
+
+import { useState, useMemo } from "react";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+} from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { mockData } from "@/lib/data";
+import { DollarSign, Clock } from "lucide-react";
+
+const currentYear = new Date().getFullYear();
+const years = Array.from({ length: 5 }, (_, i) => (currentYear - i).toString());
+const months = [
+  { value: "1", label: "January" },
+  { value: "2", label: "February" },
+  { value: "3", label: "March" },
+  { value: "4", label: "April" },
+  { value: "5", label: "May" },
+  { value: "6", label: "June" },
+  { value: "7", label: "July" },
+  { value: "8", label: "August" },
+  { value: "9", label: "September" },
+  { value: "10", label: "October" },
+  { value: "11", label: "November" },
+  { value: "12", label: "December" },
+];
+
+const WEEKS_IN_YEAR = 52;
+const HOURS_IN_WEEK = 40;
+const OVERTIME_MULTIPLIER = 1.5;
+
+export default function SalaryPage() {
+  const [selectedYear, setSelectedYear] = useState(years[0]);
+  const [selectedMonth, setSelectedMonth] = useState(
+    (new Date().getMonth() + 1).toString()
+  );
+  const [annualSalary, setAnnualSalary] = useState("60000");
+
+  const filteredData = useMemo(() => {
+    return mockData.filter((log) => {
+      const logDate = new Date(log.date);
+      return (
+        logDate.getFullYear().toString() === selectedYear &&
+        (logDate.getMonth() + 1).toString() === selectedMonth
+      );
+    });
+  }, [selectedYear, selectedMonth]);
+
+  const salaryData = useMemo(() => {
+    const salary = parseFloat(annualSalary);
+    if (isNaN(salary) || salary <= 0) {
+      return {
+        hourlyRate: 0,
+        totalWorkingHours: 0,
+        totalOvertimeHours: 0,
+        regularPay: 0,
+        overtimePay: 0,
+        totalPay: 0,
+      };
+    }
+
+    const hourlyRate = salary / (WEEKS_IN_YEAR * HOURS_IN_WEEK);
+    const totalWorkingHours = filteredData.reduce(
+      (sum, log) => sum + log.workingHours,
+      0
+    );
+    const totalOvertimeHours = filteredData.reduce(
+      (sum, log) => sum + log.overtime,
+      0
+    );
+    const regularHours = totalWorkingHours - totalOvertimeHours;
+
+    const regularPay = regularHours * hourlyRate;
+    const overtimePay = totalOvertimeHours * hourlyRate * OVERTIME_MULTIPLIER;
+    const totalPay = regularPay + overtimePay;
+
+    return {
+      hourlyRate,
+      totalWorkingHours: totalWorkingHours.toFixed(2),
+      totalOvertimeHours: totalOvertimeHours.toFixed(2),
+      regularPay: regularPay.toFixed(2),
+      overtimePay: overtimePay.toFixed(2),
+      totalPay: totalPay.toFixed(2),
+    };
+  }, [filteredData, annualSalary]);
+
+  return (
+    <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between space-y-2">
+        <h1 className="text-3xl font-bold tracking-tight">Salary Calculator</h1>
+        <div className="flex items-center space-x-2">
+          <Select value={selectedMonth} onValueChange={setSelectedMonth}>
+            <SelectTrigger className="w-[180px]">
+              <SelectValue placeholder="Select Month" />
+            </SelectTrigger>
+            <SelectContent>
+              {months.map((month) => (
+                <SelectItem key={month.value} value={month.value}>
+                  {month.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <Select value={selectedYear} onValueChange={setSelectedYear}>
+            <SelectTrigger className="w-[120px]">
+              <SelectValue placeholder="Select Year" />
+            </SelectTrigger>
+            <SelectContent>
+              {years.map((year) => (
+                <SelectItem key={year} value={year}>
+                  {year}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Salary Configuration</CardTitle>
+          <CardDescription>
+            Enter your annual salary to calculate your monthly earnings.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="grid gap-4 md:grid-cols-2">
+            <div className="space-y-2">
+              <Label htmlFor="annual-salary">Annual Salary ($)</Label>
+              <Input
+                id="annual-salary"
+                type="number"
+                placeholder="e.g. 60000"
+                value={annualSalary}
+                onChange={(e) => setAnnualSalary(e.target.value)}
+              />
+            </div>
+            <div className="space-y-2">
+              <Label>Hourly Rate</Label>
+              <div className="text-2xl font-bold">
+                ${salaryData.hourlyRate.toFixed(2)}
+              </div>
+              <p className="text-xs text-muted-foreground">
+                Calculated based on a 40-hour work week.
+              </p>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>
+            Monthly Earnings for{" "}
+            {months.find((m) => m.value === selectedMonth)?.label} {selectedYear}
+          </CardTitle>
+          <CardDescription>
+            This calculation is based on your logged hours for the selected period.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <Card>
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium">
+                  Total Pay
+                </CardTitle>
+                <DollarSign className="h-4 w-4 text-muted-foreground" />
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold">${salaryData.totalPay}</div>
+                <p className="text-xs text-muted-foreground">
+                  Regular pay + Overtime pay
+                </p>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium">
+                  Regular Pay
+                </CardTitle>
+                <DollarSign className="h-4 w-4 text-muted-foreground" />
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold">${salaryData.regularPay}</div>
+                <p className="text-xs text-muted-foreground">
+                  Based on standard working hours.
+                </p>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium">
+                  Overtime Pay (1.5x)
+                </CardTitle>
+                <DollarSign className="h-4 w-4 text-muted-foreground text-destructive" />
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold">${salaryData.overtimePay}</div>
+                 <p className="text-xs text-muted-foreground">
+                  For {salaryData.totalOvertimeHours} hours of overtime
+                </p>
+              </CardContent>
+            </Card>
+             <Card className="md:col-span-1 lg:col-span-3">
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium">
+                  Total Hours Logged
+                </CardTitle>
+                <Clock className="h-4 w-4 text-muted-foreground" />
+              </CardHeader>
+              <CardContent>
+                 <div className="text-2xl font-bold">{salaryData.totalWorkingHours} hours</div>
+                 <p className="text-xs text-muted-foreground">
+                  Across all logged days in the selected month.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}

@@ -20,6 +20,7 @@ import {
   ChevronDown,
   LogOut,
   Settings,
+  DollarSign,
 } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -107,6 +108,17 @@ export function Shell({ children }: { children: React.ReactNode }) {
                 >
                   <BarChart3 />
                   <span>Reports</span>
+                </SidebarMenuButton>
+              </Link>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <Link href="/salary" passHref>
+                <SidebarMenuButton
+                  isActive={pathname === "/salary"}
+                  tooltip="Salary"
+                >
+                  <DollarSign />
+                  <span>Salary</span>
                 </SidebarMenuButton>
               </Link>
             </SidebarMenuItem>
