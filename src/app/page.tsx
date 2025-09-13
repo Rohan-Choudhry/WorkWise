@@ -41,8 +41,8 @@ const initialTaskState: Task = {
 
 export default function DashboardPage() {
   const [date, setDate] = useState<Date | undefined>(new Date());
-  const [clockIn, setClockIn] = useState("09:00");
-  const [clockOut, setClockOut] = useState("17:00");
+  const [clockIn, setClockIn] = useState("10:00");
+  const [clockOut, setClockOut] = useState("18:00");
   const [workingHours, setWorkingHours] = useState("8");
   const [tasks, setTasks] = useState<Task[]>([
     { ...initialTaskState, id: 1 },
