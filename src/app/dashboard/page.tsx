@@ -248,12 +248,12 @@ export default function DashboardPage() {
                 </div>
                 <div className="md:col-span-3 flex justify-end">
                   <Button
-                    variant="ghost"
+                    variant="destructive"
                     size="icon"
                     onClick={() => handleRemoveTask(task.id)}
                     disabled={tasks.length <= 1}
                   >
-                    <Trash2 className="h-4 w-4 text-destructive" />
+                    <Trash2 className="h-4 w-4" />
                     <span className="sr-only">Remove Task</span>
                   </Button>
                 </div>
@@ -266,7 +266,7 @@ export default function DashboardPage() {
               <Plus className="mr-2" />
               Add Another Task
             </Button>
-             <Button onClick={handleSaveLog}>
+             <Button onClick={handleSaveLog} size="lg">
               Save Daily Log
             </Button>
           </div>
