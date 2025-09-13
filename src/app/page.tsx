@@ -26,7 +26,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { CalendarIcon } from "lucide-react";
 import { Calendar } from "@/components/ui/calendar";
 import { format } from "date-fns";
-import { cn } from "@/lib/utils";
+import { cn, formatHours } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
 
 const initialTaskState: Task = {
@@ -34,7 +34,7 @@ const initialTaskState: Task = {
   name: "",
   startTime: "",
   endTime: "",
-  hours: "",
+  hours: "0",
   outputLink: "",
   notes: "",
 };
@@ -176,13 +176,18 @@ export default function DashboardPage() {
             </div>
             <div className="space-y-2 md:col-span-3">
               <Label htmlFor="working-hours">Daily Working Hours</Label>
-              <Input
-                id="working-hours"
-                type="number"
-                placeholder="e.g. 8"
-                value={workingHours}
-                onChange={(e) => setWorkingHours(e.target.value)}
-              />
+              <div className="flex items-center gap-2">
+                <Input
+                  id="working-hours"
+                  type="number"
+                  placeholder="e.g. 8"
+                  value={workingHours}
+                  onChange={(e) => setWorkingHours(e.target.value)}
+                />
+                 <span className="text-sm text-muted-foreground whitespace-nowrap">
+                  = {formatHours(parseFloat(workingHours))}
+                </span>
+              </div>
             </div>
             <div className="space-y-2 self-end">
               <Button onClick={handleCalculateHours} className="w-full" variant="secondary">
@@ -227,6 +232,9 @@ export default function DashboardPage() {
                     <Button variant="ghost" size="icon" onClick={() => handleCalculateTaskHours(task.id)} aria-label="Calculate task hours">
                       <Clock className="h-4 w-4" />
                     </Button>
+                     <span className="text-sm text-muted-foreground whitespace-nowrap">
+                      = {formatHours(parseFloat(task.hours))}
+                    </span>
                   </div>
                 </div>
                 <div className="space-y-2 md:col-span-3">

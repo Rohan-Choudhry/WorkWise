@@ -20,6 +20,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { mockData } from "@/lib/data";
 import { Clock } from "lucide-react";
+import { formatHours } from "@/lib/utils";
 
 const currentYear = new Date().getFullYear();
 const years = Array.from({ length: 5 }, (_, i) => (currentYear - i).toString());
@@ -93,8 +94,8 @@ export default function SalaryPage() {
 
     return {
       hourlyRate,
-      totalWorkingHours: totalWorkingHours.toFixed(2),
-      totalOvertimeHours: totalOvertimeHours.toFixed(2),
+      totalWorkingHours: totalWorkingHours,
+      totalOvertimeHours: totalOvertimeHours,
       regularPay: regularPay.toFixed(2),
       overtimePay: overtimePay.toFixed(2),
       totalPay: totalPay.toFixed(2),
@@ -227,7 +228,7 @@ export default function SalaryPage() {
               <CardContent>
                 <div className="text-2xl font-bold">PKR {salaryData.overtimePay}</div>
                  <p className="text-xs text-muted-foreground">
-                  For {salaryData.totalOvertimeHours} hours of overtime
+                  For {formatHours(salaryData.totalOvertimeHours)} of overtime
                 </p>
               </CardContent>
             </Card>
@@ -239,7 +240,7 @@ export default function SalaryPage() {
                 <Clock className="h-4 w-4 text-muted-foreground" />
               </CardHeader>
               <CardContent>
-                 <div className="text-2xl font-bold">{salaryData.totalWorkingHours} hours</div>
+                 <div className="text-2xl font-bold">{formatHours(salaryData.totalWorkingHours)}</div>
                  <p className="text-xs text-muted-foreground">
                   Across all logged days in the selected month.
                 </p>

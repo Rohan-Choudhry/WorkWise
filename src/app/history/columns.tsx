@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { MoreHorizontal, ArrowUpDown } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { formatHours } from "@/lib/utils";
 
 export const columns: ColumnDef<DailyLog>[] = [
   {
@@ -55,10 +56,18 @@ export const columns: ColumnDef<DailyLog>[] = [
   {
     accessorKey: "workingHours",
     header: "Working Hours",
+    cell: ({ row }) => {
+      const hours = parseFloat(row.getValue("workingHours"));
+      return formatHours(hours);
+    },
   },
   {
     accessorKey: "overtime",
     header: "Overtime",
+    cell: ({ row }) => {
+      const hours = parseFloat(row.getValue("overtime"));
+      return formatHours(hours);
+    },
   },
   {
     accessorKey: "tasks",

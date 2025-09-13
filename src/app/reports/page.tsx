@@ -25,6 +25,7 @@ import { Download, Users, Clock, Briefcase } from "lucide-react";
 import { generateSummaryAction } from "./actions";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/hooks/use-toast";
+import { formatHours } from "@/lib/utils";
 
 const currentYear = new Date().getFullYear();
 const years = Array.from({ length: 5 }, (_, i) => (currentYear - i).toString());
@@ -88,8 +89,8 @@ export default function ReportsPage() {
     return {
       totalDays,
       attendance,
-      totalWorkingHours: totalWorkingHours.toFixed(2),
-      totalOvertime: totalOvertime.toFixed(2),
+      totalWorkingHours,
+      totalOvertime,
       totalTasks,
     };
   }, [filteredData]);
@@ -100,7 +101,7 @@ export default function ReportsPage() {
       formData.append("month", months.find(m => m.value === selectedMonth)?.label || "");
       formData.append("year", selectedYear);
       formData.append("attendanceSummary", `${stats.attendance.present || 0} present days out of ${stats.totalDays}`);
-      formData.append("workingHoursSummary", `${stats.totalWorkingHours} total hours`);
+      formData.append("workingHoursSummary", `${formatHours(stats.totalWorkingHours)} total hours`);
       formData.append("taskCompletionRatio", (stats.totalTasks / (stats.attendance.present || 1)).toFixed(2));
       
       const result = await generateSummaryAction(formData);
@@ -173,7 +174,7 @@ export default function ReportsPage() {
             <Clock className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{stats.totalWorkingHours}</div>
+            <div className="text-2xl font-bold">{formatHours(stats.totalWorkingHours)}</div>
             <p className="text-xs text-muted-foreground">Includes overtime</p>
           </CardContent>
         </Card>
@@ -183,7 +184,7 @@ export default function ReportsPage() {
             <Clock className="h-4 w-4 text-muted-foreground text-destructive" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{stats.totalOvertime}</div>
+            <div className="text-2xl font-bold">{formatHours(stats.totalOvertime)}</div>
             <p className="text-xs text-muted-foreground">Hours above 8h/day</p>
           </CardContent>
         </Card>
