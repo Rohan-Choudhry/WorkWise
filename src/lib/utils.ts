@@ -14,3 +14,17 @@ export function formatHours(hours: number): string {
   const m = totalMinutes % 60;
   return `${h}h ${m}m`;
 }
+
+export function formatTime12(time24: string): string {
+  if (!time24 || !time24.includes(':')) {
+    return "";
+  }
+  const [hours, minutes] = time24.split(':');
+  const h = parseInt(hours, 10);
+  const period = h >= 12 ? 'PM' : 'AM';
+  let hour12 = h % 12;
+  if (hour12 === 0) {
+    hour12 = 12;
+  }
+  return `${hour12.toString().padStart(2, '0')}:${minutes} ${period}`;
+}

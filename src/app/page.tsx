@@ -13,7 +13,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { mockData } from "@/lib/data";
 import { DailyLog } from "@/lib/types";
-import { formatHours } from "@/lib/utils";
+import { formatHours, formatTime12 } from "@/lib/utils";
 import {
   ArrowRight,
   LayoutDashboard,
@@ -76,7 +76,7 @@ export default function HomePage() {
               {formatHours(todayLog?.workingHours || 0)}
             </div>
             <p className="text-xs text-muted-foreground">
-              {todayLog ? `Clocked in at ${todayLog.clockIn}` : "No log for today"}
+              {todayLog ? `Clocked in at ${formatTime12(todayLog.clockIn)}` : "No log for today"}
             </p>
           </CardContent>
         </Card>
