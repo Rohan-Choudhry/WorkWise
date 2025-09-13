@@ -19,7 +19,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { mockData } from "@/lib/data";
-import { DollarSign, Clock } from "lucide-react";
+import { Clock } from "lucide-react";
 
 const currentYear = new Date().getFullYear();
 const years = Array.from({ length: 5 }, (_, i) => (currentYear - i).toString());
@@ -193,7 +193,7 @@ export default function SalaryPage() {
                 <CardTitle className="text-sm font-medium">
                   Total Pay
                 </CardTitle>
-                <DollarSign className="h-4 w-4 text-muted-foreground" />
+                <span className="text-sm text-muted-foreground">PKR</span>
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-bold">PKR {salaryData.totalPay}</div>
@@ -207,7 +207,7 @@ export default function SalaryPage() {
                 <CardTitle className="text-sm font-medium">
                   Regular Pay
                 </CardTitle>
-                <DollarSign className="h-4 w-4 text-muted-foreground" />
+                <span className="text-sm text-muted-foreground">PKR</span>
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-bold">PKR {salaryData.regularPay}</div>
@@ -221,7 +221,7 @@ export default function SalaryPage() {
                 <CardTitle className="text-sm font-medium">
                   Overtime Pay ({overtimeMultiplier}x)
                 </CardTitle>
-                <DollarSign className="h-4 w-4 text-muted-foreground text-destructive" />
+                <span className="text-sm text-muted-foreground">PKR</span>
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-bold">PKR {salaryData.overtimePay}</div>

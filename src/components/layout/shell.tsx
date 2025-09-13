@@ -20,7 +20,6 @@ import {
   ChevronDown,
   LogOut,
   Settings,
-  DollarSign,
 } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -117,7 +116,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
                   isActive={pathname === "/salary"}
                   tooltip="Salary"
                 >
-                  <DollarSign />
+                  <span className="font-bold">PKR</span>
                   <span>Salary</span>
                 </SidebarMenuButton>
               </Link>
