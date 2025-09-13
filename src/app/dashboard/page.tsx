@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   Card,
   CardContent,
@@ -42,7 +42,7 @@ const initialTaskState: Task = {
 };
 
 export default function DashboardPage() {
-  const [date, setDate] = useState<Date | undefined>(new Date());
+  const [date, setDate] = useState<Date | undefined>();
   const [clockIn, setClockIn] = useState("10:00");
   const [clockOut, setClockOut] = useState("18:00");
   const [workingHours, setWorkingHours] = useState("8");
@@ -50,6 +50,10 @@ export default function DashboardPage() {
     { ...initialTaskState, id: 1 },
   ]);
   const { toast } = useToast();
+
+  useEffect(() => {
+    setDate(new Date());
+  }, []);
 
   const handleCalculateHours = () => {
     if (clockIn && clockOut) {
@@ -65,11 +69,7 @@ export default function DashboardPage() {
   };
 
   const handleAddTask = () => {
-    if (tasks.length > 0) {
-      setTasks([...tasks, { ...initialTaskState, id: Date.now() }]);
-    } else {
-      setTasks([{ ...initialTaskState, id: Date.now() }]);
-    }
+    setTasks([...tasks, { ...initialTaskState, id: Date.now() }]);
   };
 
   const handleRemoveTask = (id: number) => {
@@ -246,7 +246,7 @@ export default function DashboardPage() {
                     variant="ghost"
                     size="icon"
                     onClick={() => handleRemoveTask(task.id)}
-                    className="text-destructive-foreground/80 hover:text-destructive-foreground"
+                    className="text-destructive-foreground hover:text-destructive-foreground/90"
                   >
                     <Trash2 className="h-4 w-4" />
                     <span className="sr-only">Remove Task</span>
@@ -261,7 +261,7 @@ export default function DashboardPage() {
               <Plus className="mr-2" />
               Add Another Task
             </Button>
-             <Button onClick={handleSaveLog} size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90">
+             <Button onClick={handleSaveLog} size="lg">
               Save Daily Log
             </Button>
           </div>
@@ -270,5 +270,3 @@ export default function DashboardPage() {
     </div>
   );
 }
-
-    
