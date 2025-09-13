@@ -147,7 +147,7 @@ export default function HomePage() {
          </Card>
       </div>
       
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-4 md:grid-cols-1 lg:grid-cols-2">
           <Card>
             <CardHeader>
               <CardTitle>Shortcuts</CardTitle>
@@ -192,7 +192,7 @@ export default function HomePage() {
                   <Skeleton className="h-12 w-full" />
                   <Skeleton className="h-12 w-full" />
                 </>
-              ) : (
+              ) : recentLogs.length > 0 ? (
                 recentLogs.slice(0, 5).map(log => (
                     <div key={log.date} className="flex items-center justify-between">
                         <div>
@@ -206,6 +206,8 @@ export default function HomePage() {
                         </Link>
                     </div>
                 ))
+              ) : (
+                <p className="text-sm text-muted-foreground">No recent activity to display.</p>
               )}
             </CardContent>
           </Card>

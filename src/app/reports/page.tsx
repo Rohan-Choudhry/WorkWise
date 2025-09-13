@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useMemo, useTransition } from "react";
@@ -121,11 +122,11 @@ export default function ReportsPage() {
 
   return (
     <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between space-y-2">
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between space-y-2 md:space-y-0">
         <h1 className="text-3xl font-bold tracking-tight">Monthly Report</h1>
-        <div className="flex items-center space-x-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Select value={selectedMonth} onValueChange={setSelectedMonth}>
-            <SelectTrigger className="w-[180px]">
+            <SelectTrigger className="w-full sm:w-[180px]">
               <SelectValue placeholder="Select Month" />
             </SelectTrigger>
             <SelectContent>
@@ -137,7 +138,7 @@ export default function ReportsPage() {
             </SelectContent>
           </Select>
           <Select value={selectedYear} onValueChange={setSelectedYear}>
-            <SelectTrigger className="w-[120px]">
+            <SelectTrigger className="w-full sm:w-[120px]">
               <SelectValue placeholder="Select Year" />
             </SelectTrigger>
             <SelectContent>
@@ -148,14 +149,14 @@ export default function ReportsPage() {
               ))}
             </SelectContent>
           </Select>
-          <Button variant="outline">
+          <Button variant="outline" className="w-full sm:w-auto">
             <Download className="mr-2 h-4 w-4" />
             Export
           </Button>
         </div>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Total Days</CardTitle>
@@ -200,8 +201,8 @@ export default function ReportsPage() {
         </Card>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
-        <Card className="col-span-4 lg:col-span-5">
+      <div className="grid gap-4 md:grid-cols-1 lg:grid-cols-7">
+        <Card className="col-span-1 lg:col-span-5">
           <CardHeader>
             <CardTitle>Daily Working Hours</CardTitle>
           </CardHeader>
@@ -209,7 +210,7 @@ export default function ReportsPage() {
             <WorkingHoursBarChart data={filteredData} />
           </CardContent>
         </Card>
-        <Card className="col-span-4 lg:col-span-2">
+        <Card className="col-span-1 lg:col-span-2">
           <CardHeader>
             <CardTitle>Attendance Breakdown</CardTitle>
           </CardHeader>
@@ -217,7 +218,7 @@ export default function ReportsPage() {
             <AttendancePieChart data={stats.attendance} />
           </CardContent>
         </Card>
-        <Card className="col-span-4 lg:col-span-7">
+        <Card className="col-span-1 lg:col-span-7">
           <CardHeader>
             <CardTitle>Overtime Trend</CardTitle>
             <CardDescription>
@@ -228,7 +229,7 @@ export default function ReportsPage() {
             <OvertimeLineChart data={filteredData} />
           </CardContent>
         </Card>
-        <Card className="col-span-4 lg:col-span-7">
+        <Card className="col-span-1 lg:col-span-7">
           <CardHeader>
             <CardTitle>Automated Report Summary</CardTitle>
             <CardDescription>

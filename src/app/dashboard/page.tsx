@@ -42,7 +42,7 @@ const initialTaskState: Task = {
 };
 
 export default function DashboardPage() {
-  const [date, setDate] = useState<Date | undefined>();
+  const [date, setDate] = useState<Date>();
   const [clockIn, setClockIn] = useState("10:00");
   const [clockOut, setClockOut] = useState("18:00");
   const [workingHours, setWorkingHours] = useState("8");
@@ -52,8 +52,10 @@ export default function DashboardPage() {
   const { toast } = useToast();
 
   useEffect(() => {
+    // This will only run on the client, after initial hydration
     setDate(new Date());
   }, []);
+
 
   const handleCalculateHours = () => {
     if (clockIn && clockOut) {
@@ -121,7 +123,7 @@ export default function DashboardPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="grid gap-6 md:grid-cols-4">
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             <div className="space-y-2">
               <Label htmlFor="date">Date</Label>
               <Popover>
@@ -170,7 +172,7 @@ export default function DashboardPage() {
               <Label htmlFor="clock-out">Clock-out</Label>
               <TimePicker value={clockOut} onChange={setClockOut} />
             </div>
-            <div className="space-y-2 md:col-span-3">
+            <div className="space-y-2 md:col-span-2 lg:col-span-3">
               <Label htmlFor="working-hours">Daily Working Hours</Label>
               <div className="flex items-center gap-2">
                 <Input
@@ -203,8 +205,8 @@ export default function DashboardPage() {
         <CardContent className="space-y-6">
           {tasks.map((task, index) => (
             <div key={task.id}>
-              <div className="grid gap-4 md:grid-cols-5">
-                <div className="space-y-2 md:col-span-5">
+              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
+                <div className="space-y-2 lg:col-span-5">
                   <Label htmlFor={`task-name-${task.id}`}>Task Name</Label>
                   <Input
                     id={`task-name-${task.id}`}
@@ -214,16 +216,16 @@ export default function DashboardPage() {
                   />
                 </div>
 
-                <div className="space-y-2 md:col-span-2">
+                <div className="space-y-2">
                   <Label htmlFor={`task-start-time-${task.id}`}>Start Time</Label>
                   <TimePicker value={task.startTime} onChange={v => handleTaskChange(task.id, 'startTime', v)} />
                 </div>
-                <div className="space-y-2 md:col-span-2">
+                <div className="space-y-2">
                   <Label htmlFor={`task-end-time-${task.id}`}>End Time</Label>
                   <TimePicker value={task.endTime} onChange={v => handleTaskChange(task.id, 'endTime', v)} />
                 </div>
                 
-                <div className="space-y-2 md:col-span-1">
+                <div className="space-y-2">
                   <Label htmlFor={`task-hours-${task.id}`}>Task Hours</Label>
                    <div className="flex items-center gap-2">
                     <Input id={`task-hours-${task.id}`} type="number" placeholder="e.g. 2.5" value={task.hours} onChange={e => handleTaskChange(task.id, 'hours', e.target.value)} />
@@ -233,15 +235,15 @@ export default function DashboardPage() {
                   </div>
                 </div>
 
-                <div className="space-y-2 md:col-span-5">
+                <div className="space-y-2 md:col-span-2 lg:col-span-5">
                   <Label htmlFor={`task-output-link-${task.id}`}>Output Link</Label>
                   <Input id={`task-output-link-${task.id}`} placeholder="https://file-or-video-link.com" value={task.outputLink} onChange={e => handleTaskChange(task.id, 'outputLink', e.target.value)} />
                 </div>
-                <div className="space-y-2 md:col-span-5">
+                <div className="space-y-2 md:col-span-2 lg:col-span-5">
                   <Label htmlFor={`task-notes-${task.id}`}>Notes / Description</Label>
                   <Textarea id={`task-notes-${task.id}`} placeholder="Add any relevant notes..." value={task.notes} onChange={e => handleTaskChange(task.id, 'notes', e.target.value)} />
                 </div>
-                <div className="md:col-span-5 flex justify-end">
+                <div className="lg:col-span-5 flex justify-end">
                   <Button
                     variant="ghost"
                     size="icon"
@@ -256,12 +258,12 @@ export default function DashboardPage() {
               {index < tasks.length - 1 && <Separator className="mt-6" />}
             </div>
           ))}
-          <div className="flex justify-between items-center pt-4">
-            <Button variant="outline" onClick={handleAddTask}>
+          <div className="flex flex-col sm:flex-row justify-between items-center pt-4 gap-4">
+            <Button variant="outline" onClick={handleAddTask} className="w-full sm:w-auto">
               <Plus className="mr-2" />
               Add Another Task
             </Button>
-             <Button onClick={handleSaveLog} size="lg">
+             <Button onClick={handleSaveLog} size="lg" className="w-full sm:w-auto">
               Save Daily Log
             </Button>
           </div>
